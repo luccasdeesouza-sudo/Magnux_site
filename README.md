@@ -40,9 +40,9 @@ Tecnologias utilizadas até agora
 - GitHub — hospedagem e gerenciamento do código-fonte.
 - Render — hospedagem e publicação da aplicação.
 
-Desenvolvedor
+Desenvolvedor ↓
 
-Luccas [SOBRENOME]
+Luccas De Souza Pereira Pinheiro.
 
 Criador e desenvolvedor do MAGNUX.
 
