@@ -1,22 +1,32 @@
-Aprenda Sobre o Magnux_site 
-MAGNUX — Beyond Technology.
+# Magnux AI — pacote para Render (gratuito dentro dos limites)
 
-O Magnux é mais do que um sistema: é um projeto que une tecnologia, inteligência e conectividade em uma única plataforma.
+Este pacote preserva o HTML atual do Magnux e conecta o chat 🤖 ao endpoint `/api/chat`, executado por um servidor Node.js. A chave do Gemini fica apenas nas variáveis de ambiente do Render.
 
-Desenvolvido por Luccas de Souza, o Magnux nasceu da ideia de transformar conceitos em tecnologia funcional, integrando comunicação em tempo real, interação entre dispositivos, chamadas, recursos multimídia e uma interface inspirada no futuro.
+## Arquivos
+- `index.html`: versão atual do Magnux com chamada de vídeo e janela de chat Magnux AI.
+- `server.js`: backend Node.js que chama a Gemini API sem expor a chave no navegador.
+- `package.json`: dependências e comando de inicialização.
+- `.gitignore`: evita enviar dependências e arquivo `.env`.
 
-Construído com tecnologias como HTML, CSS, JavaScript e Firebase, o projeto representa a união entre criatividade, lógica e engenharia de software.
+## Enviar para o GitHub
+1. Abra o repositório `jarvis-site`.
+2. Envie/substitua `index.html`, `server.js`, `package.json` e `.gitignore`.
+3. Não envie uma chave real de API nem crie um `.env` com a chave.
+4. Faça `Commit changes`.
 
-Cada recurso representa uma evolução. Cada detalhe, uma ideia transformada em código.
+## Configurar no Render
+- Runtime/Language: `Node` (não Docker)
+- Branch: `main`
+- Root Directory: vazio
+- Build Command: `npm install`
+- Start Command: `npm start`
+- Instance: `Free`
+- Environment Variables: `GEMINI_API_KEY` = sua chave do Google AI Studio; opcional `GEMINI_MODEL` = `gemini-2.5-flash`
 
-Magnux não é apenas sobre o que a tecnologia pode fazer, mas sobre até onde uma ideia pode chegar quando alguém decide construí-la.
+Depois de salvar, faça o deploy. Teste `https://SEU-SERVICO.onrender.com/health`; deve retornar JSON com `ok: true`. A IA fica em `POST /api/chat` e é chamada automaticamente pelo botão 🤖 dentro do Magnux após entrar no perfil.
 
----
-
-FOUNDER & DEVELOPER
-
-LUCCAS DE SOUZA PEREIRA PINHEIRO 
-
-🍃
-
-Think beyond. Build beyond.
+## Limites importantes
+- O Render Free pode suspender o serviço após inatividade e o primeiro acesso pode demorar.
+- A Gemini API tem cotas e disponibilidade sujeitas aos termos atuais do Google.
+- O backend aplica um limite básico por IP, mas para um site público maior é recomendável adicionar autenticação real e controles de abuso.
+- O HTML original usa um sistema de login legado no Firebase Realtime Database. Este pacote não altera esse login; ele apenas conecta a IA ao backend. Revise as regras do Firebase antes de usar dados reais, pois o login legado não equivale à autenticação segura do Firebase Auth.
